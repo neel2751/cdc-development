@@ -1,25 +1,26 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/layout/PageHero";
 import Reveal from "@/components/ui/Reveal";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "About — CDC Property Development",
   description:
-    "CDC Property Development Ltd — who we are, how we work, and why social impact sits alongside commercial return.",
+    "CDC Property Development Ltd — a UK developer adding value to land and property, with social impact built into every decision.",
 };
 
 const principles = [
   {
     title: "Value first",
-    body: "Every acquisition is underwritten on measurable uplift, not sentiment. If the numbers don't work, we walk.",
+    body: "Every acquisition is underwritten on measurable uplift. If the numbers don't work, we walk.",
   },
   {
     title: "Built to last",
-    body: "We specify for a thirty-year horizon. Cheap finishes cost more over the life of a building than they save on day one.",
+    body: "We specify for a thirty-year horizon. Cheap finishes cost more over a building's life than they save on day one.",
   },
   {
     title: "Community weighted",
-    body: "Housing, workspace and educational facilities are treated as core deliverables, not planning concessions.",
+    body: "Housing, workspace and public realm are treated as core deliverables, not planning concessions.",
   },
 ];
 
@@ -27,81 +28,56 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="[ 02 ] About"
-        title="Fifteen years on site"
+        eyebrow="About us"
+        title="Reimagining places for people to thrive"
         subtitle="CDC Property Development Ltd shapes how communities live, work and gather across the United Kingdom."
         crumb="About"
-        index="02"
       />
 
-      <section className="bg-slate py-24 lg:py-36">
-        <div className="container-cdc grid grid-cols-12 gap-y-10">
-          <div className="col-span-12 lg:col-span-5">
-            <h2 className="text-[clamp(2rem,4.5vw,3.5rem)] font-extrabold leading-[0.98] tracking-[-0.03em] text-content-heading">
-              We buy land.
-              <br />
-              We finish buildings.
+      <section className="bg-paper py-24 lg:py-32">
+        <div className="container-cdc grid grid-cols-1 gap-12 lg:grid-cols-2">
+          <Reveal>
+            <h2 className="display-serif text-[clamp(1.75rem,3.5vw,3rem)] leading-[1.15] text-teal">
+              We buy land. We finish buildings.
             </h2>
-          </div>
-
-          <div className="col-span-12 lg:col-span-6 lg:col-start-7">
-            <Reveal>
-              <p className="border-t border-slate-line pt-6 text-base leading-[1.85] text-content-body">
+          </Reveal>
+          <Reveal delay={0.1}>
+            <div className="space-y-5">
+              <p className="body-text">
                 CDC focuses on adding substantial value to land and property under development. We
                 operate across the full cycle — sourcing, structuring, financing, planning, design,
-                construction and sale — which means no handoffs, no gaps, and one accountable party
-                from first site visit to final handover.
+                construction and sale — so there are no handoffs and one accountable party from
+                first site visit to final handover.
               </p>
-              <p className="mt-6 text-base leading-[1.85] text-content-body">
+              <p className="body-text">
                 Profitability matters. So does what a building does to the street it sits on. We
-                treat both as conditions of the job rather than competing priorities.
+                treat both as conditions of the job, not competing priorities.
               </p>
-            </Reveal>
-          </div>
+              <Link
+                href="/contact"
+                className="inline-block bg-teal-600 px-8 py-4 text-sm font-semibold text-white transition-colors hover:bg-teal"
+              >
+                Work with us
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </section>
 
-      <section className="border-y border-slate-line bg-slate-800 py-24 lg:py-32">
+      <section className="bg-mist py-24 lg:py-32">
         <div className="container-cdc">
-          <p className="border-b border-slate-line pb-3 font-mono text-[10px] tracking-[0.25em] text-content-muted">
-            OPERATING PRINCIPLES
-          </p>
-
-          {principles.map((p, i) => (
-            <Reveal key={p.title} delay={i * 0.08}>
-              <div className="grid grid-cols-12 items-baseline gap-4 border-b border-slate-line py-10">
-                <span className="col-span-2 font-mono text-[11px] tracking-[0.15em] text-hivis lg:col-span-1">
-                  /0{i + 1}
-                </span>
-                <h3 className="col-span-10 text-2xl font-semibold tracking-[-0.01em] text-content-heading lg:col-span-4 lg:text-[1.9rem]">
-                  {p.title}
-                </h3>
-                <p className="col-span-12 text-sm leading-[1.8] text-content-body lg:col-span-6 lg:col-start-7">
-                  {p.body}
-                </p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      <section className="bg-slate py-24 lg:py-32">
-        <div className="container-cdc grid grid-cols-12 gap-y-8">
-          <div className="col-span-12 lg:col-span-6">
-            <p className="text-[clamp(2rem,5vw,4rem)] font-extrabold leading-[0.95] tracking-[-0.03em] text-content-heading">
-              Got a site?
-              <br />
-              <span className="text-hivis">Let&rsquo;s look at it.</span>
-            </p>
-          </div>
-          <div className="col-span-12 self-end lg:col-span-4 lg:col-start-9">
-            <a
-              href="/contact"
-              className="group inline-flex items-center gap-4 bg-hivis px-8 py-4 font-mono text-xs tracking-[0.2em] text-content-on-hivis transition-colors hover:bg-hivis-bright"
-            >
-              GET IN TOUCH
-              <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-            </a>
+          <h2 className="text-[clamp(1.5rem,3vw,2.5rem)] font-extrabold tracking-[-0.02em] text-content-ink">
+            Operating principles
+          </h2>
+          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {principles.map((p, i) => (
+              <Reveal key={p.title} delay={i * 0.1}>
+                <div className="h-full border-t-2 border-teal-600 bg-paper p-8">
+                  <h3 className="text-xl font-bold text-content-ink">{p.title}</h3>
+                  <p className="body-text mt-3 text-sm">{p.body}</p>
+                </div>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>

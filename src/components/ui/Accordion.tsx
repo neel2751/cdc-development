@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { FiPlus } from "react-icons/fi";
 
 export type AccordionItem = {
   question: string;
@@ -12,59 +13,42 @@ export default function Accordion({ items }: { items: AccordionItem[] }) {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <div className="border-t border-slate-line">
+    <div className="border-t border-line">
       {items.map((item, i) => {
         const isOpen = open === i;
         return (
-          <div key={i} className="border-b border-slate-line">
+          <div key={i} className="border-b border-line">
             <button
               type="button"
               onClick={() => setOpen(isOpen ? null : i)}
               aria-expanded={isOpen}
-              className="group flex w-full items-baseline gap-5 py-7 text-left"
+              className="flex w-full items-center justify-between gap-5 py-6 text-left"
             >
               <span
-                className={`font-mono text-[11px] tracking-[0.15em] transition-colors ${
-                  isOpen ? "text-hivis" : "text-content-muted"
-                }`}
-              >
-                /{String(i + 1).padStart(2, "0")}
-              </span>
-
-              <span
-                className={`flex-1 text-lg font-semibold leading-snug tracking-[-0.01em] transition-colors sm:text-xl ${
-                  isOpen ? "text-hivis" : "text-content-heading group-hover:text-hivis"
+                className={`text-lg font-semibold transition-colors ${
+                  isOpen ? "text-teal-600" : "text-content-ink"
                 }`}
               >
                 {item.question}
               </span>
-
-              <span className="relative mt-2 h-3 w-3 shrink-0">
-                <span
-                  className={`absolute left-0 top-1/2 h-[1.5px] w-full -translate-y-1/2 transition-colors ${
-                    isOpen ? "bg-hivis" : "bg-content-muted"
-                  }`}
-                />
-                <span
-                  className={`absolute left-1/2 top-0 h-full w-[1.5px] -translate-x-1/2 transition-all duration-300 ${
-                    isOpen ? "rotate-90 bg-hivis opacity-0" : "bg-content-muted"
-                  }`}
-                />
+              <span
+                className={`flex h-8 w-8 shrink-0 items-center justify-center transition-all duration-300 ${
+                  isOpen ? "rotate-45 bg-teal-600 text-white" : "bg-mist text-teal-600"
+                }`}
+              >
+                <FiPlus size={18} />
               </span>
             </button>
-
             <AnimatePresence initial={false}>
               {isOpen && (
                 <motion.div
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: "auto", opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.45, ease: [0.19, 1, 0.22, 1] }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                   className="overflow-hidden"
                 >
-                  <p className="max-w-2xl pb-8 pl-[3.4rem] text-sm leading-[1.85] text-content-body">
-                    {item.answer}
-                  </p>
+                  <p className="body-text max-w-2xl pb-6 text-sm">{item.answer}</p>
                 </motion.div>
               )}
             </AnimatePresence>

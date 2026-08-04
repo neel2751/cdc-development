@@ -2,71 +2,70 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/layout/PageHero";
 import Reveal from "@/components/ui/Reveal";
+import { FiArrowRight } from "react-icons/fi";
 import { posts } from "@/data/posts";
 
 export const metadata: Metadata = {
-  title: "Blog — CDC Property Development",
+  title: "Insights — CDC Property Development",
   description: "Notes on development, value creation and building for communities.",
 };
+
+const filters = ["Type", "Service", "Sector", "Topic"];
 
 export default function BlogPage() {
   return (
     <>
       <PageHero
-        eyebrow="[ 11 ] Journal"
-        title="Notes from the programme"
-        subtitle="What we've learned pricing sites, running builds, and delivering schemes that hold up."
-        crumb="Blog"
-        index="11"
+        eyebrow="News and projects"
+        title="Our latest insights"
+        subtitle="Thinking on property development, value creation and community-focused building."
+        crumb="Insights"
       />
 
-      <section className="bg-slate">
+      <section className="bg-paper py-24 lg:py-32">
         <div className="container-cdc">
-          <div className="hidden grid-cols-12 gap-4 border-b border-slate-line py-4 font-mono text-[10px] tracking-[0.2em] text-content-muted lg:grid">
-            <span className="col-span-1">NO.</span>
-            <span className="col-span-6">TITLE</span>
-            <span className="col-span-2">CATEGORY</span>
-            <span className="col-span-2">DATE</span>
-            <span className="col-span-1 text-right">READ</span>
+          <div className="flex flex-wrap gap-4">
+            {filters.map((f) => (
+              <button
+                key={f}
+                type="button"
+                className="flex items-center gap-2 border border-line bg-paper px-5 py-3 text-sm font-medium text-content-body transition-colors hover:border-teal-600"
+              >
+                {f}
+                <span className="text-content-muted">▾</span>
+              </button>
+            ))}
           </div>
 
-          {posts.map((post, i) => (
-            <Reveal key={post.slug} delay={i * 0.07}>
-              <Link
-                href={`/blog/${post.slug}`}
-                className="group grid grid-cols-12 items-baseline gap-x-4 gap-y-3 border-b border-slate-line py-10 transition-colors hover:bg-slate-800 lg:py-12"
-              >
-                <span className="col-span-2 font-mono text-[11px] tracking-[0.15em] text-content-muted transition-colors group-hover:text-hivis lg:col-span-1">
-                  /{String(i + 1).padStart(2, "0")}
-                </span>
-
-                <div className="col-span-10 lg:col-span-6">
-                  <h2 className="text-2xl font-semibold leading-tight tracking-[-0.01em] text-content-heading transition-transform duration-300 group-hover:translate-x-2 lg:text-[1.85rem]">
-                    {post.title}
-                  </h2>
-                  <p className="mt-3 max-w-lg text-sm leading-[1.75] text-content-body">
-                    {post.excerpt}
-                  </p>
-                </div>
-
-                <span className="col-span-6 font-mono text-[11px] tracking-[0.12em] text-hivis lg:col-span-2">
-                  {post.category.toUpperCase()}
-                </span>
-
-                <span className="col-span-6 font-mono text-[11px] tracking-[0.12em] text-content-muted lg:col-span-2">
-                  {post.date.toUpperCase()}
-                </span>
-
-                <span className="col-span-12 font-mono text-[11px] tracking-[0.12em] text-content-muted lg:col-span-1 lg:text-right">
-                  {post.readTime.replace(" read", "").toUpperCase()}
-                </span>
-              </Link>
-            </Reveal>
-          ))}
+          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {posts.map((post, i) => (
+              <Reveal key={post.slug} delay={(i % 3) * 0.1}>
+                <Link href={`/blog/${post.slug}`} className="group flex h-full flex-col">
+                  <div className="relative h-52 overflow-hidden">
+                    <div className="h-full w-full bg-gradient-to-br from-teal to-teal-600 transition-transform duration-700 group-hover:scale-105" />
+                    <span className="absolute left-3 top-3 bg-teal px-3 py-1 text-xs font-semibold text-white">
+                      {post.category}
+                    </span>
+                  </div>
+                  <div className="flex flex-1 flex-col bg-mist p-6">
+                    <h2 className="text-lg font-bold leading-snug text-content-ink transition-colors group-hover:text-teal-600">
+                      {post.title}
+                    </h2>
+                    <p className="body-text mt-3 flex-1 text-sm">{post.excerpt}</p>
+                    <div className="mt-6 flex items-center justify-between">
+                      <span className="text-xs text-content-muted">{post.date}</span>
+                      <span className="link-arrow text-sm">
+                        Read more
+                        <FiArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
-
-      <div className="bg-slate pb-24" />
     </>
   );
 }

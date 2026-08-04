@@ -1,105 +1,100 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import TopBar from "@/components/layout/TopBar";
-import { hero } from "@/data/content";
-
-const words = "Land, structure, and everything after".split(" ");
+import Image from "next/image";
+import { motion } from "framer-motion";
+import Link from "next/link";
+import { FiChevronDown } from "react-icons/fi";
+import CountUp from "@/components/ui/CountUp";
+import { hero, stats } from "@/data/content";
+import { maskUp, staggerContainer, fadeUp, viewportOnce } from "@/lib/motion";
 
 export default function Hero() {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const imgY = useTransform(scrollYProgress, [0, 1], [0, 120]);
-  const textY = useTransform(scrollYProgress, [0, 1], [0, -60]);
-
   return (
-    <section ref={ref} className="relative overflow-hidden bg-slate">
-      <TopBar />
-
-      <div className="h-1.5 w-full hazard-stripe" />
-
-      <div className="container-cdc pt-14 pb-0">
-        <div className="flex items-baseline justify-between border-b border-slate-line pb-4">
-          <span className="font-mono text-[11px] tracking-[0.2em] text-content-muted">
-            51.5744°N / 0.0653°E
-          </span>
-          <span className="font-mono text-[11px] tracking-[0.2em] text-content-muted">
-            EST. 2009 — LONDON
-          </span>
+    <section className="relative">
+      <div className="relative min-h-[92vh] overflow-hidden pt-[112px]">
+        <div className="absolute inset-0 -z-10">
+          <Image
+            src="/images/hero.jpg"
+            alt="New home under construction"
+            fill
+            priority
+            className="animate-kenburns object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-teal/90 via-teal/70 to-teal/30" />
         </div>
-      </div>
 
-      <div className="container-cdc grid grid-cols-12 gap-y-10 pt-16 lg:pt-24">
-        <motion.div style={{ y: textY }} className="col-span-12 lg:col-span-8">
-          <span className="font-mono text-[11px] tracking-[0.25em] text-hivis">
-            [ 01 ] PROPERTY DEVELOPMENT
-          </span>
-
-          <h1 className="mt-6 text-[clamp(2.75rem,8vw,6.5rem)] font-extrabold leading-[0.92] tracking-[-0.03em] text-content-heading">
-            {words.map((word, i) => (
-              <span key={i} className="inline-block overflow-hidden pr-[0.22em] align-bottom">
-                <motion.span
-                  className="inline-block"
-                  initial={{ y: "110%" }}
-                  animate={{ y: 0 }}
-                  transition={{ duration: 0.85, delay: i * 0.07, ease: [0.19, 1, 0.22, 1] }}
-                >
-                  {word === "after" ? <em className="not-italic text-hivis">{word}</em> : word}
+        <div className="container-cdc flex min-h-[calc(92vh-112px)] flex-col justify-center py-16">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            animate="show"
+            className="max-w-3xl"
+          >
+            <h1 className="text-[clamp(2.75rem,7vw,5.75rem)] font-extrabold leading-[0.98] tracking-[-0.02em] text-white">
+              <span className="block overflow-hidden">
+                <motion.span variants={maskUp} className="inline-block">
+                  <span className="text-hivis">Re</span>imagining places
                 </motion.span>
               </span>
-            ))}
-          </h1>
-        </motion.div>
+              <span className="block overflow-hidden">
+                <motion.span variants={maskUp} className="inline-block">
+                  for people to thrive.
+                </motion.span>
+              </span>
+            </h1>
 
-        <div className="col-span-12 lg:col-span-1" />
+            <motion.p
+              variants={fadeUp}
+              className="mt-8 max-w-lg text-lg leading-relaxed text-white/90"
+            >
+              {hero.body}
+            </motion.p>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.9, delay: 0.55 }}
-          className="col-span-12 self-end lg:col-span-3"
-        >
-          <p className="border-l-2 border-hivis pl-5 text-sm leading-[1.8] text-content-body">
-            {hero.body}
-          </p>
-        </motion.div>
-      </div>
-
-      <div className="container-cdc mt-16">
-        <div className="grid grid-cols-12 gap-2">
-          <motion.div
-            style={{ y: imgY }}
-            className="relative col-span-12 h-[300px] border border-slate-line bg-slate-700 sm:h-[420px] lg:col-span-8"
-          >
-            <span className="absolute bottom-4 left-4 bg-slate px-2 py-1 font-mono text-[10px] tracking-[0.15em] text-content-heading">
-              FIG. 01 — RIVERSIDE / 48 UNITS
-            </span>
+            <motion.div variants={fadeUp} className="mt-10">
+              <Link
+                href="/career"
+                className="inline-block bg-teal-600 px-8 py-4 text-sm font-semibold text-white transition-colors hover:bg-teal-400"
+              >
+                Careers with us
+              </Link>
+            </motion.div>
           </motion.div>
 
-          <div className="col-span-12 grid grid-cols-2 gap-2 lg:col-span-4 lg:grid-cols-1">
-            <div className="relative h-[140px] bg-hivis sm:h-[206px]">
-              <span className="absolute bottom-3 left-3 font-mono text-[10px] tracking-[0.15em] text-content-on-hivis">
-                FIG. 02
-              </span>
-            </div>
-            <div className="relative h-[140px] border border-slate-line bg-slate-600 sm:h-[206px]">
-              <span className="absolute bottom-3 left-3 font-mono text-[10px] tracking-[0.15em] text-content-heading">
-                FIG. 03
-              </span>
-            </div>
-          </div>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1.2, duration: 0.8 }}
+            className="mt-14 flex flex-col items-center gap-2 self-center text-white/80"
+          >
+            <FiChevronDown className="animate-bounce" size={22} />
+            <span className="text-xs font-medium tracking-wide">Scroll down</span>
+          </motion.div>
         </div>
       </div>
 
-      <div className="container-cdc mt-10 pb-20">
-        <a
-          href="/our-work"
-          className="group inline-flex items-center gap-4 border-b-2 border-content-heading pb-2 font-mono text-xs tracking-[0.2em] text-content-heading transition-colors hover:border-hivis hover:text-hivis"
+      <div className="container-cdc relative z-10 -mt-16">
+        <motion.div
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="show"
+          viewport={viewportOnce}
+          className="grid grid-cols-2 gap-4 lg:grid-cols-4"
         >
-          VIEW PROJECTS
-          <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-        </a>
+          {stats.map((stat) => (
+            <motion.div
+              key={stat.label}
+              variants={fadeUp}
+              className="bg-statcard p-6 shadow-stat lg:p-8"
+            >
+              <p className="text-3xl font-extrabold text-white lg:text-4xl">
+                {stat.prefix}
+                <CountUp value={stat.value} decimals={stat.value % 1 !== 0 ? 2 : 0} />
+                {stat.suffix}
+              </p>
+              <p className="mt-2 text-sm text-white/70">{stat.label}</p>
+            </motion.div>
+          ))}
+        </motion.div>
       </div>
     </section>
   );

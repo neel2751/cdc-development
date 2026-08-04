@@ -1,53 +1,66 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { whyUs } from "@/data/content";
+import Link from "next/link";
+import { motion } from "framer-motion";
+import {
+  FiHome, FiShield, FiBookOpen, FiAlertCircle, FiPlusCircle,
+  FiGrid, FiTruck, FiAward, FiMapPin, FiShoppingBag, FiActivity, FiFlag,
+} from "react-icons/fi";
+import { staggerContainer, fadeUp, viewportOnce } from "@/lib/motion";
+
+const sectors = [
+  { label: "Commercial", icon: FiGrid },
+  { label: "Defence", icon: FiShield },
+  { label: "Education", icon: FiBookOpen },
+  { label: "Emergency Services", icon: FiAlertCircle },
+  { label: "Healthcare", icon: FiPlusCircle },
+  { label: "Housing", icon: FiHome },
+  { label: "Industrial", icon: FiTruck },
+  { label: "Justice", icon: FiFlag },
+  { label: "Land", icon: FiMapPin },
+  { label: "Retail & high street", icon: FiShoppingBag },
+  { label: "Science & Technology", icon: FiActivity },
+  { label: "Sport & Leisure", icon: FiAward },
+];
 
 export default function WhyUs() {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const blockY = useTransform(scrollYProgress, [0, 1], [80, -80]);
-  const rotate = useTransform(scrollYProgress, [0, 1], [-6, 6]);
-
   return (
-    <section ref={ref} className="relative overflow-hidden bg-hivis py-28 lg:py-40">
-      <motion.div
-        style={{ y: blockY, rotate }}
-        aria-hidden
-        className="pointer-events-none absolute -right-24 top-1/4 h-72 w-72 border-[3px] border-content-on-hivis/20 lg:h-[420px] lg:w-[420px]"
-      />
+    <section className="bg-mist py-24 lg:py-32">
+      <div className="container-cdc">
+        <motion.h2
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={viewportOnce}
+          transition={{ duration: 0.7 }}
+          className="max-w-2xl text-[clamp(1.75rem,4vw,3rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-content-ink"
+        >
+          Supporting the public and private sectors
+        </motion.h2>
 
-      <div className="container-cdc relative grid grid-cols-12 gap-y-10">
-        <div className="col-span-12 lg:col-span-7">
-          <span className="font-mono text-[11px] tracking-[0.25em] text-content-on-hivis/60">
-            [ 06 ] WHY US
-          </span>
-
-          <h2 className="mt-6 max-w-2xl text-[clamp(2.25rem,5.5vw,4.5rem)] font-extrabold leading-[0.95] tracking-[-0.03em] text-content-on-hivis">
-            {whyUs.title}
-          </h2>
-        </div>
-
-        <div className="col-span-12 lg:col-span-4 lg:col-start-9 lg:pt-24">
-          <motion.p
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.5 }}
-            transition={{ duration: 0.7 }}
-            className="border-t-2 border-content-on-hivis pt-6 text-sm leading-[1.85] text-content-on-hivis/80"
-          >
-            {whyUs.body}
-          </motion.p>
-
-          <a
-            href="/why-us"
-            className="group mt-9 inline-flex items-center gap-4 bg-content-on-hivis px-7 py-4 font-mono text-xs tracking-[0.2em] text-hivis transition-colors hover:bg-slate-800"
-          >
-            READ MORE
-            <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-          </a>
-        </div>
+        <motion.div
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="show"
+          viewport={viewportOnce}
+          className="mt-16 grid grid-cols-1 gap-x-10 gap-y-3 sm:grid-cols-2 lg:grid-cols-4"
+        >
+          {sectors.map((sector) => (
+            <motion.div key={sector.label} variants={fadeUp}>
+              <Link
+                href="/services"
+                className="group flex items-center gap-4 border-b border-line py-4 transition-colors hover:border-teal-600"
+              >
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center bg-teal text-white transition-colors group-hover:bg-teal-600">
+                  <sector.icon size={22} />
+                </span>
+                <span className="flex-1 font-medium text-content-ink">{sector.label}</span>
+                <span className="text-teal-600 transition-transform duration-300 group-hover:translate-x-1">
+                  →
+                </span>
+              </Link>
+            </motion.div>
+          ))}
+        </motion.div>
       </div>
     </section>
   );

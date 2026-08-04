@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageHero from "@/components/layout/PageHero";
 import Reveal from "@/components/ui/Reveal";
+import { FiCheck, FiArrowRight } from "react-icons/fi";
 import { services, getService } from "@/data/services";
 
 export function generateStaticParams() {
@@ -12,10 +13,7 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const service = getService(params.slug);
   if (!service) return { title: "Service — CDC Property Development" };
-  return {
-    title: `${service.title} — CDC Property Development`,
-    description: service.description,
-  };
+  return { title: `${service.title} — CDC Property Development`, description: service.description };
 }
 
 export default function ServiceDetailPage({ params }: { params: { slug: string } }) {
@@ -27,68 +25,53 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
 
   return (
     <>
-      <PageHero
-        eyebrow={service.tagline}
-        title={service.title}
-        crumb={service.title}
-        index={String(index + 1).padStart(2, "0")}
-      />
+      <PageHero eyebrow="Service" title={service.title} subtitle={service.tagline} crumb={service.title} />
 
-      <section className="bg-slate py-20 lg:py-28">
-        <div className="container-cdc grid grid-cols-12 gap-y-14">
-          <div className="col-span-12 lg:col-span-6">
-            <Reveal>
-              <p className="text-[clamp(1.25rem,2.2vw,1.75rem)] leading-[1.6] tracking-[-0.01em] text-content-heading">
-                {service.description}
-              </p>
-            </Reveal>
-          </div>
+      <section className="bg-paper py-24 lg:py-32">
+        <div className="container-cdc grid grid-cols-1 gap-12 lg:grid-cols-2">
+          <Reveal>
+            <h2 className="display-serif text-[clamp(1.5rem,3vw,2.5rem)] leading-[1.15] text-teal">
+              What we deliver
+            </h2>
+            <p className="body-text mt-6">{service.description}</p>
+            <Link
+              href="/contact"
+              className="mt-8 inline-block bg-teal-600 px-8 py-4 text-sm font-semibold text-white transition-colors hover:bg-teal"
+            >
+              Enquire now
+            </Link>
+          </Reveal>
 
-          <div className="col-span-12 lg:col-span-5 lg:col-start-8">
-            <p className="border-b border-slate-line pb-3 font-mono text-[10px] tracking-[0.25em] text-content-muted">
-              SCOPE
-            </p>
-
-            {service.features.map((feature, i) => (
-              <Reveal key={feature} delay={i * 0.07}>
-                <div className="flex items-baseline gap-5 border-b border-slate-line py-6">
-                  <span className="font-mono text-[11px] tracking-[0.15em] text-hivis">
-                    /{String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="text-base leading-snug text-content-heading">{feature}</span>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <Reveal delay={0.1}>
+            <div className="bg-mist p-8 lg:p-10">
+              <h3 className="text-lg font-bold text-content-ink">Included</h3>
+              <ul className="mt-6 space-y-4">
+                {service.features.map((feature) => (
+                  <li key={feature} className="flex items-start gap-3">
+                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center bg-teal-600 text-white">
+                      <FiCheck size={14} />
+                    </span>
+                    <span className="text-content-body">{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
         </div>
       </section>
 
-      <section className="border-t border-slate-line bg-slate-800">
-        <div className="container-cdc grid grid-cols-12 gap-y-8 py-16 lg:py-20">
-          <div className="col-span-12 lg:col-span-6">
-            <a
-              href="/contact"
-              className="group inline-flex items-center gap-4 bg-hivis px-8 py-4 font-mono text-xs tracking-[0.2em] text-content-on-hivis transition-colors hover:bg-hivis-bright"
-            >
-              ENQUIRE ABOUT {service.title.toUpperCase()}
-              <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-            </a>
-          </div>
-
-          <div className="col-span-12 lg:col-span-5 lg:col-start-8 lg:text-right">
-            <span className="font-mono text-[10px] tracking-[0.2em] text-content-muted">
-              NEXT SERVICE
-            </span>
-            <Link
-              href={`/services/${next.slug}`}
-              className="group mt-3 block text-[clamp(1.75rem,3.5vw,2.5rem)] font-extrabold leading-none tracking-[-0.03em] text-content-heading transition-colors hover:text-hivis"
-            >
-              {next.title}
-              <span className="ml-3 inline-block transition-transform duration-300 group-hover:translate-x-2">
-                →
-              </span>
-            </Link>
-          </div>
+      <section className="border-t border-line bg-paper">
+        <div className="container-cdc flex items-center justify-between py-12">
+          <span className="text-sm font-medium uppercase tracking-eyebrow text-content-muted">
+            Next service
+          </span>
+          <Link
+            href={`/services/${next.slug}`}
+            className="group inline-flex items-center gap-3 text-2xl font-bold text-content-ink transition-colors hover:text-teal-600 lg:text-3xl"
+          >
+            {next.title}
+            <FiArrowRight className="transition-transform group-hover:translate-x-1" />
+          </Link>
         </div>
       </section>
     </>

@@ -162,9 +162,10 @@ export const testimonials = {
 };
 
 export const stats = [
-  { value: 97.95, suffix: "%", label: "Accuracy rate", sub: "in fulfilling Projects" },
-  { value: 70, suffix: "+", label: "Residential-Commercial", sub: "partner with business" },
-  { value: 98, suffix: "%", label: "Happy customer", sub: "this year alone" },
+  { value: 2.56, prefix: "£", suffix: "bn", label: "Turnover (2025)" },
+  { value: 6000, prefix: "", suffix: "", label: "Employees (2025)" },
+  { value: 464, prefix: "£", suffix: "m", label: "Social value generated (2025)" },
+  { value: 10, prefix: "£", suffix: "bn", label: "Record forward order book (2025)" },
 ];
 
 export const areasExpertise = {

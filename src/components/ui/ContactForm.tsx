@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 
+type Variant = "default" | "onTeal";
+
 type Field = {
   name: string;
   label: string;
-  code: string;
   type?: string;
   required?: boolean;
   full?: boolean;
@@ -13,51 +14,58 @@ type Field = {
 };
 
 const fields: Field[] = [
-  { name: "name", label: "Full name", code: "01", required: true },
-  { name: "email", label: "Email address", code: "02", type: "email", required: true },
-  { name: "phone", label: "Phone", code: "03", type: "tel" },
-  { name: "location", label: "Site location", code: "04" },
-  { name: "message", label: "Project description", code: "05", required: true, full: true, textarea: true },
+  { name: "firstName", label: "First name", required: true },
+  { name: "lastName", label: "Last name", required: true },
+  { name: "email", label: "Email", type: "email", required: true },
+  { name: "company", label: "Company name", required: true },
+  { name: "message", label: "Your message", required: true, full: true, textarea: true },
 ];
 
 type Status = "idle" | "sending" | "sent";
 
-const inputBase =
-  "w-full border-b border-slate-line bg-transparent pb-3 pt-1 text-base text-content-heading placeholder:text-content-muted/50 transition-colors focus:border-hivis focus:outline-none";
-
-export default function ContactForm({ submitLabel = "Send Enquiry" }: { submitLabel?: string }) {
+export default function ContactForm({
+  submitLabel = "Submit",
+  variant = "default",
+}: {
+  submitLabel?: string;
+  variant?: Variant;
+}) {
   const [status, setStatus] = useState<Status>("idle");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setStatus("sending");
-    // Wire to API route / email service here.
     setTimeout(() => setStatus("sent"), 900);
   };
 
+  const onTeal = variant === "onTeal";
+
+  const labelCls = onTeal
+    ? "mb-2 block text-sm font-semibold text-white"
+    : "mb-2 block text-sm font-medium text-content-body";
+
+  const inputCls = onTeal
+    ? "w-full border border-teal-400 bg-teal px-4 py-3 text-white placeholder:text-white/50 focus:border-hivis focus:outline-none"
+    : "w-full border border-line bg-paper px-4 py-3 text-content-ink focus:border-teal-600 focus:outline-none";
+
   return (
-    <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2">
+    <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-5 sm:grid-cols-2">
       {fields.map((field) => (
         <div key={field.name} className={field.full ? "sm:col-span-2" : ""}>
           <label
             htmlFor={field.name}
-            className="mb-4 flex items-baseline gap-3 font-mono text-[10px] tracking-[0.2em] text-content-muted"
+            style={onTeal ? { color: "#FFFFFF" } : undefined}
+            className="mb-2 block text-sm font-semibold text-content-body"
           >
-            <span className="text-hivis">/{field.code}</span>
-            <span>
-              {field.label.toUpperCase()}
-              {field.required && <span className="ml-1 text-hivis">*</span>}
-            </span>
+            {field.label} {field.required && <span className="text-hivis">*</span>}
           </label>
-
           {field.textarea ? (
             <textarea
               id={field.name}
               name={field.name}
               required={field.required}
-              rows={4}
-              placeholder="Site address, constraints, target outcome…"
-              className={`${inputBase} resize-none`}
+              rows={5}
+              className={`${inputCls} resize-none`}
             />
           ) : (
             <input
@@ -65,29 +73,27 @@ export default function ContactForm({ submitLabel = "Send Enquiry" }: { submitLa
               name={field.name}
               type={field.type || "text"}
               required={field.required}
-              className={inputBase}
+              className={inputCls}
             />
           )}
         </div>
       ))}
 
-      <div className="flex flex-col items-start gap-5 pt-4 sm:col-span-2 sm:flex-row sm:items-center">
+      <div className="sm:col-span-2">
         <button
           type="submit"
           disabled={status === "sending"}
-          className="group inline-flex items-center gap-4 bg-hivis px-8 py-4 font-mono text-xs tracking-[0.2em] text-content-on-hivis transition-colors hover:bg-hivis-bright disabled:opacity-60"
+          className={`inline-block px-8 py-4 text-sm font-semibold transition-colors disabled:opacity-60 ${
+            onTeal
+              ? "bg-hivis text-teal hover:bg-hivis-soft"
+              : "bg-teal-600 text-white hover:bg-teal"
+          }`}
         >
-          {status === "sent"
-            ? "RECEIVED ✓"
-            : status === "sending"
-            ? "SENDING…"
-            : submitLabel.toUpperCase()}
-          <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+          {status === "sent" ? "Sent ✓" : status === "sending" ? "Sending…" : submitLabel}
         </button>
-
-        <span className="font-mono text-[10px] tracking-[0.15em] text-content-muted">
-          RESPONSE WITHIN 24 HOURS
-        </span>
+        <p className={`mt-4 text-sm ${onTeal ? "text-white/80" : "text-content-muted"}`}>
+          We respond within 24 hours.
+        </p>
       </div>
     </form>
   );

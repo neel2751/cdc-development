@@ -1,69 +1,71 @@
 "use client";
 
+import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { abilityBlocks } from "@/data/content";
+import { FiArrowRight } from "react-icons/fi";
+import { staggerContainer, fadeUp, viewportOnce } from "@/lib/motion";
+
+const tiles = [
+  {
+    title: "Develop",
+    body: "Investing in communities — land, residential placemaking and commercial development.",
+    href: "/services/structuring",
+    img: "/images/develop.webp",
+  },
+  {
+    title: "Build",
+    body: "Passionate about building a better tomorrow for everybody.",
+    href: "/services/construction",
+    img: "/images/build.webp",
+  },
+  {
+    title: "Maintain",
+    body: "Keeping the nation's homes, offices, shops and public spaces clean, safe and efficient.",
+    href: "/services/design",
+    img: "/images/maintain.webp",
+  },
+];
 
 export default function AbilityBlocks() {
   return (
-    <div className="bg-slate">
-      {abilityBlocks.map((block, bi) => {
-        const isOffset = bi % 2 === 1;
+    <section className="bg-paper pb-8">
+      <motion.div
+        variants={staggerContainer}
+        initial="hidden"
+        whileInView="show"
+        viewport={viewportOnce}
+        className="grid grid-cols-1 gap-1 md:grid-cols-3"
+      >
+        {tiles.map((tile) => (
+          <motion.div key={tile.title} variants={fadeUp}>
+            <Link
+              href={tile.href}
+              className="group relative block h-[440px] overflow-hidden lg:h-[560px]"
+            >
+              <Image
+                src={tile.img}
+                alt={tile.title}
+                fill
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
 
-        return (
-          <section
-            key={bi}
-            className={
-              bi === 1
-                ? "border-y border-slate-line bg-slate-800 py-24 lg:py-32"
-                : "py-20 lg:py-28"
-            }
-          >
-            <div className="container-cdc grid grid-cols-12 gap-y-12">
-              <div className="col-span-12 lg:col-span-4">
-                <div className="lg:sticky lg:top-32">
-                  <span className="font-mono text-[11px] tracking-[0.25em] text-hivis">
-                    [ 0{bi + 3} ] {block.kicker.toUpperCase()}
-                  </span>
-                  <h3 className="mt-5 max-w-xs text-3xl font-bold leading-[1.1] tracking-[-0.02em] text-content-heading lg:text-4xl">
-                    {block.title}
-                  </h3>
+              <div className="absolute inset-x-0 bottom-0 p-8">
+                <h3 className="text-3xl font-bold text-white lg:text-4xl">{tile.title}</h3>
+                <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 group-hover:grid-rows-[1fr]">
+                  <div className="overflow-hidden">
+                    <p className="pt-4 text-white/90">{tile.body}</p>
+                  </div>
                 </div>
+                <span className="mt-5 inline-flex h-11 w-11 items-center justify-center bg-teal-600 text-white transition-colors group-hover:bg-hivis group-hover:text-teal">
+                  <FiArrowRight size={20} />
+                </span>
               </div>
-
-              <div className="col-span-12 lg:col-span-7 lg:col-start-6">
-                <ul>
-                  {block.cards.map((card, ci) => (
-                    <motion.li
-                      key={ci}
-                      initial={{ opacity: 0, y: 30 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, amount: 0.5 }}
-                      transition={{ duration: 0.7, delay: ci * 0.1, ease: [0.19, 1, 0.22, 1] }}
-                      className={`group border-t border-slate-line py-8 last:border-b ${
-                        isOffset && ci === 1 ? "lg:pl-12" : ""
-                      }`}
-                    >
-                      <div className="flex items-baseline gap-6">
-                        <span className="font-mono text-[11px] tracking-[0.15em] text-content-muted transition-colors group-hover:text-hivis">
-                          /0{ci + 1}
-                        </span>
-                        <div className="flex-1">
-                          <h4 className="text-2xl font-semibold leading-tight text-content-heading transition-colors group-hover:text-hivis lg:text-[1.75rem]">
-                            {card.title}
-                          </h4>
-                          <p className="mt-3 max-w-xl text-sm leading-[1.8] text-content-body">
-                            {card.body}
-                          </p>
-                        </div>
-                      </div>
-                    </motion.li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </section>
-        );
-      })}
-    </div>
+            </Link>
+          </motion.div>
+        ))}
+      </motion.div>
+    </section>
   );
 }

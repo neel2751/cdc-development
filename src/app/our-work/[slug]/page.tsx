@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageHero from "@/components/layout/PageHero";
 import Reveal from "@/components/ui/Reveal";
+import { FiMapPin, FiCalendar, FiTag, FiArrowRight } from "react-icons/fi";
 import { projects, getProject } from "@/data/projects";
 
 export function generateStaticParams() {
@@ -12,10 +13,7 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const project = getProject(params.slug);
   if (!project) return { title: "Project — CDC Property Development" };
-  return {
-    title: `${project.title} — CDC Property Development`,
-    description: project.summary,
-  };
+  return { title: `${project.title} — CDC Property Development`, description: project.summary };
 }
 
 export default function ProjectDetailPage({ params }: { params: { slug: string } }) {
@@ -27,92 +25,65 @@ export default function ProjectDetailPage({ params }: { params: { slug: string }
 
   return (
     <>
-      <PageHero
-        eyebrow={project.category}
-        title={project.title}
-        crumb={project.title}
-        index={String(index + 1).padStart(2, "0")}
-      />
+      <PageHero eyebrow={project.category} title={project.title} subtitle={project.summary} crumb={project.title} />
 
-      <section className="bg-slate">
-        <div className="container-cdc pt-10">
-          <div className="relative h-[45vh] w-full border border-slate-line bg-slate-700 lg:h-[70vh]">
-            <span className="absolute bottom-5 left-5 bg-slate px-2 py-1 font-mono text-[10px] tracking-[0.15em] text-content-heading">
-              FIG. {String(index + 1).padStart(2, "0")} — {project.title.toUpperCase()}
-            </span>
-            <span className="absolute right-5 top-5 font-mono text-[10px] tracking-[0.15em] text-content-heading/50">
-              SCALE 1:200
-            </span>
+      <section className="bg-paper">
+        <div className="container-cdc pt-16">
+          <div className="relative h-[45vh] overflow-hidden lg:h-[65vh]">
+            <div className="h-full w-full bg-gradient-to-br from-teal via-teal-600 to-statcard" />
           </div>
         </div>
 
-        <div className="container-cdc grid grid-cols-12 gap-x-4 border-b border-slate-line py-8 lg:py-10">
+        <div className="container-cdc grid grid-cols-1 gap-4 border-b border-line py-10 sm:grid-cols-3">
           {[
-            { k: "LOCATION", v: project.location },
-            { k: "YEAR", v: project.year },
-            { k: "SECTOR", v: project.category },
+            { Icon: FiMapPin, k: "Location", v: project.location },
+            { Icon: FiCalendar, k: "Year", v: project.year },
+            { Icon: FiTag, k: "Sector", v: project.category },
           ].map((row) => (
-            <div key={row.k} className="col-span-12 py-2 sm:col-span-4">
-              <p className="font-mono text-[10px] tracking-[0.2em] text-content-muted">{row.k}</p>
-              <p className="mt-2 text-lg text-content-heading">{row.v}</p>
+            <div key={row.k} className="flex items-center gap-3">
+              <row.Icon className="text-teal-600" size={20} />
+              <div>
+                <p className="text-xs uppercase tracking-eyebrow text-content-muted">{row.k}</p>
+                <p className="text-content-ink">{row.v}</p>
+              </div>
             </div>
           ))}
         </div>
 
-        <div className="container-cdc grid grid-cols-12 gap-y-14 py-20 lg:py-28">
-          <div className="col-span-12 lg:col-span-6">
-            <Reveal>
-              <p className="text-[clamp(1.25rem,2.2vw,1.75rem)] leading-[1.6] tracking-[-0.01em] text-content-heading">
-                {project.description}
-              </p>
-            </Reveal>
-          </div>
+        <div className="container-cdc grid grid-cols-1 gap-12 py-20 lg:grid-cols-[1.6fr_1fr]">
+          <Reveal>
+            <h2 className="display-serif text-[clamp(1.5rem,3vw,2.5rem)] leading-[1.15] text-teal">
+              About this project
+            </h2>
+            <p className="body-text mt-6">{project.description}</p>
+          </Reveal>
 
-          <div className="col-span-12 lg:col-span-5 lg:col-start-8">
-            <p className="border-b border-slate-line pb-3 font-mono text-[10px] tracking-[0.25em] text-content-muted">
-              AT A GLANCE
-            </p>
-
-            {project.stats.map((stat, i) => (
-              <Reveal key={stat.label} delay={i * 0.08}>
-                <div className="flex items-baseline justify-between border-b border-slate-line py-7">
-                  <span className="font-mono text-[10px] tracking-[0.2em] text-content-muted">
-                    {stat.label.toUpperCase()}
-                  </span>
-                  <span className="text-3xl font-extrabold tracking-[-0.03em] text-hivis lg:text-4xl">
-                    {stat.value}
-                  </span>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <Reveal delay={0.1}>
+            <div className="bg-mist p-8">
+              <h3 className="text-lg font-bold text-content-ink">At a glance</h3>
+              <div className="mt-6 space-y-6">
+                {project.stats.map((stat) => (
+                  <div key={stat.label}>
+                    <p className="text-3xl font-extrabold text-teal-600">{stat.value}</p>
+                    <p className="mt-1 text-sm text-content-body">{stat.label}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Reveal>
         </div>
-      </section>
 
-      <section className="border-t border-slate-line bg-slate-800">
-        <div className="container-cdc grid grid-cols-12 gap-y-8 py-16 lg:py-20">
-          <div className="col-span-12 lg:col-span-6">
-            <a
-              href="/contact"
-              className="group inline-flex items-center gap-4 bg-hivis px-8 py-4 font-mono text-xs tracking-[0.2em] text-content-on-hivis transition-colors hover:bg-hivis-bright"
-            >
-              START A SIMILAR SCHEME
-              <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-            </a>
-          </div>
-
-          <div className="col-span-12 lg:col-span-5 lg:col-start-8 lg:text-right">
-            <span className="font-mono text-[10px] tracking-[0.2em] text-content-muted">
-              NEXT PROJECT
+        <div className="border-t border-line">
+          <div className="container-cdc flex items-center justify-between py-12">
+            <span className="text-sm font-medium uppercase tracking-eyebrow text-content-muted">
+              Next project
             </span>
             <Link
               href={`/our-work/${next.slug}`}
-              className="group mt-3 block text-[clamp(1.75rem,3.5vw,2.5rem)] font-extrabold leading-none tracking-[-0.03em] text-content-heading transition-colors hover:text-hivis"
+              className="group inline-flex items-center gap-3 text-2xl font-bold text-content-ink transition-colors hover:text-teal-600 lg:text-3xl"
             >
               {next.title}
-              <span className="ml-3 inline-block transition-transform duration-300 group-hover:translate-x-2">
-                →
-              </span>
+              <FiArrowRight className="transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
         </div>

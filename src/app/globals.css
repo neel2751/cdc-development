@@ -4,6 +4,7 @@
 
 :root {
   --font-poppins: "Poppins", system-ui, sans-serif;
+  --font-fraunces: "Fraunces", Georgia, serif;
 }
 
 * {
@@ -15,8 +16,8 @@ html {
 }
 
 body {
-  background-color: #0F172A;
-  color: #94A3B8;
+  background-color: #FFFFFF;
+  color: #4A4E52;
   font-family: var(--font-poppins);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
@@ -24,81 +25,48 @@ body {
 
 @layer utilities {
   .container-cdc {
-    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
+    @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8;
   }
 
   .eyebrow {
-    @apply text-hivis font-semibold uppercase tracking-eyebrow text-xs sm:text-sm;
+    @apply font-semibold uppercase tracking-eyebrow text-xs text-teal-600;
+  }
+
+  .display-serif {
+    font-family: var(--font-fraunces);
+    @apply font-semibold tracking-[-0.01em] text-content-ink;
   }
 
   .heading-xl {
-    @apply text-content-heading font-extrabold leading-[1.05] text-4xl sm:text-5xl lg:text-6xl;
-  }
-
-  .heading-lg {
-    @apply text-content-heading font-bold leading-tight text-3xl sm:text-4xl lg:text-5xl;
+    @apply font-extrabold leading-[1.02] tracking-[-0.02em] text-4xl sm:text-5xl lg:text-6xl;
   }
 
   .body-text {
     @apply text-content-body leading-relaxed;
   }
 
-  .hivis-crescent {
-    background: radial-gradient(circle at 70% 50%, #FDE047 0%, #FACC15 45%, transparent 70%);
-  }
-
-  .marquee-gradient {
-    background: linear-gradient(90deg, #FACC15 0%, #F97316 50%, #FACC15 100%);
-  }
-
-  .hero-radial {
-    background:
-      radial-gradient(900px 500px at 85% 5%, rgba(250,204,21,0.14) 0%, transparent 60%),
-      radial-gradient(900px 600px at 10% 90%, rgba(249,115,22,0.10) 0%, transparent 62%),
-      radial-gradient(1100px 800px at 50% 20%, #1E293B 0%, #0F172A 72%);
-  }
-
-  /* Hazard stripe divider — site-hoarding cue */
-  .hazard-stripe {
-    background: repeating-linear-gradient(
-      45deg,
-      #FACC15 0px,
-      #FACC15 18px,
-      #0F172A 18px,
-      #0F172A 36px
-    );
+  .link-arrow {
+    @apply inline-flex items-center gap-2 font-semibold text-teal-600 transition-colors hover:text-teal;
   }
 }
 
-/* Section concentric rings */
-.rings::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle, transparent 30%, rgba(51,65,85,0.45) 31%, transparent 32%),
-    radial-gradient(circle, transparent 45%, rgba(51,65,85,0.32) 46%, transparent 47%),
-    radial-gradient(circle, transparent 60%, rgba(51,65,85,0.22) 61%, transparent 62%);
-  pointer-events: none;
+::selection {
+  background: #F5C518;
+  color: #1E2329;
 }
 
 ::-webkit-scrollbar {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #0F172A;
+  background: #F4F5F3;
 }
 ::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: #C3CACb;
   border-radius: 8px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
-}
-
-::selection {
-  background: #FACC15;
-  color: #0F172A;
+  background: #12707E;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -110,4 +78,4 @@ body {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-} 
+}

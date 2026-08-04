@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { Poppins, JetBrains_Mono } from "next/font/google";
-// @ts-ignore - allow side-effect import of global CSS without type declarations
-import "./globals.css";
+import { Poppins, Fraunces } from "next/font/google";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import "./globals.css";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -12,20 +11,20 @@ const poppins = Poppins({
   display: "swap",
 });
 
-const mono = JetBrains_Mono({
+const fraunces = Fraunces({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-mono",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-fraunces",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "CDC Property Development — Land, structure, and everything after",
+  title: "CDC Property Development — Reimagining places for people to thrive",
   description:
-    "CDC Property Development Ltd acquires, designs, finances and builds across residential and commercial sectors, adding measurable value at every stage.",
+    "CDC Property Development Ltd — a UK developer adding substantial value to land and property across residential and commercial sectors.",
   openGraph: {
     title: "CDC Property Development",
-    description: "Land, structure, and everything after.",
+    description: "Reimagining places for people to thrive.",
     type: "website",
   },
 };
@@ -36,8 +35,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${poppins.variable} ${mono.variable}`}>
-      <body className="bg-slate font-sans antialiased">
+    <html lang="en" className={`${poppins.variable} ${fraunces.variable}`}>
+      <body className="bg-paper font-sans antialiased">
         <Navbar />
         <main>{children}</main>
         <Footer />

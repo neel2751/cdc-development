@@ -8,67 +8,59 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        slate: {
-          DEFAULT: "#0F172A",
-          800: "#1E293B",
-          700: "#293banything".replace("anything", "548"),
-          600: "#334155",
-          line: "#334155",
+        paper: "#FFFFFF",
+        mist: "#F4F5F3",
+        teal: {
+          DEFAULT: "#0E4A54",
+          600: "#12707E",
+          400: "#4FA3AE",
         },
         hivis: {
-          DEFAULT: "#FACC15",
-          bright: "#FDE047",
-          deep: "#CA8A04",
+          DEFAULT: "#F5C518",
+          soft: "#FBE38A",
         },
-        safety: "#F97316",
-        concrete: "#94A3B8",
         content: {
-          heading: "#F8FAFC",
-          body: "#94A3B8",
-          muted: "#64748B",
-          "on-hivis": "#0F172A",
+          ink: "#1E2329",
+          body: "#4A4E52",
+          muted: "#8A8F94",
+          "on-teal": "#EAF3F4",
         },
-        card: {
-          hivis: "#FACC15",
-          safety: "#F97316",
-          steel: "#334155",
-          slate: "#1E293B",
-          concrete: "#64748B",
-        },
+        line: "#E2E4E1",
+        statcard: "#2E2E38",
       },
       fontFamily: {
         sans: ["var(--font-poppins)", "system-ui", "sans-serif"],
+        serif: ["var(--font-fraunces)", "Georgia", "serif"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       letterSpacing: {
-        eyebrow: "0.15em",
+        eyebrow: "0.12em",
       },
       borderRadius: {
         "2.5xl": "1.25rem",
-        "4xl": "2rem",
       },
       boxShadow: {
-        card: "0 10px 30px rgba(0,0,0,0.45)",
-        "hivis-glow": "0 8px 30px rgba(250,204,21,0.30)",
+        card: "0 20px 50px rgba(14,74,84,0.10)",
+        stat: "0 24px 60px rgba(0,0,0,0.28)",
+        nav: "0 4px 24px rgba(14,74,84,0.08)",
       },
       keyframes: {
+        kenburns: {
+          "0%": { transform: "scale(1)" },
+          "100%": { transform: "scale(1.12)" },
+        },
         marquee: {
           "0%": { transform: "translateX(0)" },
           "100%": { transform: "translateX(-50%)" },
         },
-        float: {
-          "0%, 100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-14px)" },
-        },
-        "spin-slow": {
-          "0%": { transform: "rotate(0deg)" },
-          "100%": { transform: "rotate(360deg)" },
+        drawline: {
+          "0%": { strokeDashoffset: "1000" },
+          "100%": { strokeDashoffset: "0" },
         },
       },
       animation: {
-        marquee: "marquee 22s linear infinite",
-        float: "float 5s ease-in-out infinite",
-        "spin-slow": "spin-slow 40s linear infinite",
+        kenburns: "kenburns 14s ease-out forwards",
+        marquee: "marquee 24s linear infinite",
       },
     },
   },
