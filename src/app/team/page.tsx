@@ -3,6 +3,7 @@ import Link from "next/link";
 import PageHero from "@/components/layout/PageHero";
 import Reveal from "@/components/ui/Reveal";
 import { team } from "@/data/team";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Team — CDC Property Development",
@@ -25,9 +26,18 @@ export default function TeamPage() {
             <Reveal key={member.name} delay={(i % 3) * 0.1}>
               <div className="group h-full overflow-hidden border border-line bg-paper transition-all duration-300 hover:border-teal-600 hover:shadow-card">
                 <div className="relative h-64 overflow-hidden">
-                  <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-teal to-teal-600 text-5xl font-extrabold text-white/90 transition-transform duration-700 group-hover:scale-105">
-                    {member.name.split(" ").map((n) => n.charAt(0)).join("")}
-                  </div>
+                  {member.img ? (
+                    <Image
+                      src={member.img}
+                      alt={member.name}
+                      fill
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center bg-slate-100 text-sm text-slate-500">
+                      No image available
+                    </div>
+                  )}
                 </div>
                 <div className="p-6">
                   <h3 className="text-xl font-bold text-content-ink">{member.name}</h3>

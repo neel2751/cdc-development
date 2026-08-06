@@ -29,9 +29,10 @@ const config: Config = {
         statcard: "#2E2E38",
       },
       fontFamily: {
-        sans: ["var(--font-poppins)", "system-ui", "sans-serif"],
+        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
         serif: ["var(--font-fraunces)", "Georgia", "serif"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
+        
       },
       letterSpacing: {
         eyebrow: "0.12em",

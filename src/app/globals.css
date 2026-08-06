@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --font-poppins: "Poppins", system-ui, sans-serif;
+  --font-inter: "Inter", system-ui, sans-serif;
   --font-fraunces: "Fraunces", Georgia, serif;
 }
 
@@ -18,7 +18,7 @@ html {
 body {
   background-color: #FFFFFF;
   color: #4A4E52;
-  font-family: var(--font-poppins);
+  font-family: var(--font-inter);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }

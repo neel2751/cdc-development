@@ -1,10 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { FiArrowRight } from "react-icons/fi";
-import { staggerContainer, fadeUp, viewportOnce } from "@/lib/motion";
 
 const tiles = [
   {
@@ -21,27 +20,38 @@ const tiles = [
   },
   {
     title: "Maintain",
-    body: "Keeping the nation's homes, offices, shops and public spaces clean, safe and efficient.",
+    body: "Keeping the nation's homes, offices, shops and public spaces clean, safe and healthy.",
     href: "/services/design",
     img: "/images/maintain.webp",
   },
 ];
 
 export default function AbilityBlocks() {
+  const [hovered, setHovered] = useState<number | null>(null);
+
   return (
-    <section className="bg-paper pb-8">
-      <motion.div
-        variants={staggerContainer}
-        initial="hidden"
-        whileInView="show"
-        viewport={viewportOnce}
-        className="grid grid-cols-1 gap-1 md:grid-cols-3"
+    <section className="bg-paper">
+      <div
+        className="flex h-[420px] flex-col gap-1 lg:h-[600px] lg:flex-row"
+        onMouseLeave={() => setHovered(null)}
       >
-        {tiles.map((tile) => (
-          <motion.div key={tile.title} variants={fadeUp}>
+        {tiles.map((tile, i) => {
+          const isOpen = hovered === i;
+          const isHidden = hovered !== null && !isOpen;
+
+          return (
             <Link
+              key={tile.title}
               href={tile.href}
-              className="group relative block h-[440px] overflow-hidden lg:h-[560px]"
+              onMouseEnter={() => setHovered(i)}
+              onFocus={() => setHovered(i)}
+              className={`group relative block min-w-0 overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                isHidden ? "pointer-events-none opacity-0" : "opacity-100"
+              }`}
+              style={{
+                flexGrow: isHidden ? 0 : 1,
+                flexBasis: isOpen ? "100%" : "0%",
+              }}
             >
               <Image
                 src={tile.img}
@@ -49,23 +59,34 @@ export default function AbilityBlocks() {
                 fill
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+              <div
+                className={`absolute inset-0 transition-colors duration-500 ${
+                  isOpen
+                    ? "bg-gradient-to-t from-teal/90 via-teal/10 to-transparent"
+                    : "bg-teal/55"
+                }`}
+              />
 
-              <div className="absolute inset-x-0 bottom-0 p-8">
-                <h3 className="text-3xl font-bold text-white lg:text-4xl">{tile.title}</h3>
-                <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 group-hover:grid-rows-[1fr]">
-                  <div className="overflow-hidden">
-                    <p className="pt-4 text-white/90">{tile.body}</p>
-                  </div>
+              <div className="absolute inset-x-0 bottom-0 p-6 lg:p-8">
+                <h3 className="whitespace-nowrap text-2xl font-bold text-white lg:text-3xl">
+                  {tile.title}
+                </h3>
+                <div
+                  className={`overflow-hidden transition-all duration-500 ${
+                    isOpen ? "mt-3 max-h-48 opacity-100" : "max-h-0 opacity-0"
+                  }`}
+                >
+                  <p className="max-w-xl text-sm text-white/90 lg:text-base">{tile.body}</p>
+                  <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-white">
+                    Discover more
+                    <FiArrowRight className="transition-transform group-hover:translate-x-1" />
+                  </span>
                 </div>
-                <span className="mt-5 inline-flex h-11 w-11 items-center justify-center bg-teal-600 text-white transition-colors group-hover:bg-hivis group-hover:text-teal">
-                  <FiArrowRight size={20} />
-                </span>
               </div>
             </Link>
-          </motion.div>
-        ))}
-      </motion.div>
+          );
+        })}
+      </div>
     </section>
   );
 }
