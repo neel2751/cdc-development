@@ -7,39 +7,51 @@ export type TeamMember = {
 
 export const team: TeamMember[] = [
   {
-    name: "Andrew Mitchell",
-    role: "Managing Director",
-    bio: "Leads CDC's strategic vision with over 20 years in property development and a focus on socially impactful projects.",
-    img: "/images/team/P1.webp"
+    name: "Md Sadequl Alam",
+    role: "Director",
+    bio: "Sets CDC's strategic direction and leads the business across acquisition, delivery and growth, with a focus on socially impactful development.",
+    img: "/images/team/P1.jpg"
   },
   {
-    name: "Sadequl Islam",
-    role: "Head of Construction",
-    bio: "Oversees end-to-end delivery, material sourcing, and on-site supervision across all active developments.",
-    img: "/images/team/p2.webp"
+    name: "Mohammad Bhuiyan",
+    role: "Chairman",
+    bio: "Provides overall governance and long-term vision for CDC, guiding the board and safeguarding the company's values and standards.",
+    img: "/images/team/P2.jpg"
   },
   {
-    name: "Sai Prasad",
-    role: "Lead Architect",
-    bio: "Drives design excellence, translating client vision into modern, functional, and sustainable spaces.",
-    img: "/images/team/p3.webp"
+    name: "Masud Karim",
+    role: "Senior Quality Manager",
+    bio: "Upholds quality across every project, setting standards and inspecting workmanship against specification at each stage of delivery.",
+    img: "/images/team/P3.jpg"
   },
   {
-    name: "Narendra Kumar",
-    role: "Design Consultant",
-    bio: "Specialises in creative problem-solving and high-quality interior and exterior design solutions.",
-    img: "/images/team/p4.webp"
+    name: "Tamim Rahman",
+    role: "Marketing Manager",
+    bio: "Leads brand, campaigns and sales strategy, promoting CDC's developments across channels and tracking performance.",
+    img: "/images/team/P4.jpg"
   },
   {
-    name: "Emma Clarke",
-    role: "Head of Finance",
-    bio: "Secures financing for complex projects and manages investor relationships in all market conditions.",
-    img: "/images/team/p5.webp"
+    name: "Snehal Mhokar",
+    role: "Design & Planning",
+    bio: "Leads design development and planning submissions, translating client vision into buildable schemes and securing approvals that unlock each site's full potential.",
+    img: "/images/team/P5.jpg"
   },
   {
-    name: "James Whitfield",
-    role: "Planning Manager",
-    bio: "Manages planning applications and regulatory compliance, unlocking space and value for every property.",
-    img: "/images/team/p6.webp"
+    name: "Sayed Ali",
+    role: "Project Engineer",
+    bio: "Manages on-site engineering and construction delivery, coordinating materials, contractors and programme to keep projects on track.",
+    img: "/images/team/P6.jpg"
+  },
+  {
+    name: "Mahbubul Alam Bhuiyan",
+    role: "Finance Manager",
+    bio: "Oversees project finance, budgeting and investor relationships, securing funding for complex schemes in all market conditions.",
+    img: "/images/team/P7.jpg"
+  },
+  {
+    name: "Emdad Hossain",
+    role: "HR Manager",
+    bio: "Leads recruitment, people development and workplace wellbeing, building the teams that deliver CDC's projects.",
+    img: "/images/team/P8.jpg"
   },
 ];

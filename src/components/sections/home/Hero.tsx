@@ -13,16 +13,18 @@ export default function Hero() {
     <section className="relative">
       <div className="relative min-h-[92vh] overflow-hidden pt-[112px]">
         <div className="absolute inset-0 -z-10">
-          <Image
-            src="/images/hero.jpg"
-            alt="New home under construction"
-            fill
-            priority
-            className="animate-kenburns object-cover"
-          />
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            poster="/images/hero.jpg"
+            className="h-full w-full object-cover"
+          >
+            <source src="/images/video/hero.mp4" type="video/mp4" />
+          </video>
           <div className="absolute inset-0 bg-gradient-to-r from-teal/90 via-teal/70 to-teal/30" />
         </div>
-
         <div className="container-cdc flex min-h-[calc(92vh-112px)] flex-col justify-center py-16">
           <motion.div
             variants={staggerContainer}
